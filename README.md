@@ -1,5 +1,7 @@
 # react-safe-markdown
 
+English | [Português (Brasil)](./README.pt-BR.md)
+
 XSS-safe, React Server Components (RSC) ready Markdown renderer for React and Next.js, built on `unified`, `react-markdown`, `remark-gfm`, and `remark-directive`.
 
 - **Zero `dangerouslySetInnerHTML`**: Markdown is parsed into an AST (`mdast`) and rendered directly as React elements. Raw HTML is escaped by default and `javascript:` URLs are neutralized.
