@@ -6,7 +6,7 @@ XSS-safe, React Server Components (RSC) ready Markdown renderer for React and Ne
 - **RSC-compatible**: No `"use client"` directive — runs on the server in Next.js App Router with 0 KB of parser code sent to the browser, and also works inside Client Components.
 - **Extensible directives**: Built-in `:::callout`, `:::details[Title]` (Progressive Disclosure), and `:icon[name]`, plus support for registering or overriding any custom directive.
 - **AST-based TOC (`extractToc`)**: Extracts root-level `##` and `###` headings directly from the Markdown AST (no fragile regex), synchronized 1:1 with rendered heading IDs.
-- **Headless by default**: Ships without forced styling. Optionally import `react-safe-markdown/styles.css` (wrapped in `@layer react-safe-markdown` with `--rsm-*` CSS variables so your own CSS always wins without `!important`).
+- **Headless by default**: Ships without forced styling. Optionally import `react-safe-markdown/styles.css` (low-specificity `.rsm-*` selectors + `--rsm-*` CSS variables that work alongside CSS resets and remain easy to override without `!important`).
 
 ## Install
 

@@ -20,6 +20,7 @@ import type { CustomDirectiveProps, SafeMarkdownProps } from "./types.js";
  */
 export function SafeMarkdown({
   content,
+  className,
   slugify,
   directives,
   components,
@@ -56,16 +57,21 @@ export function SafeMarkdown({
   };
 
   return (
-    <ReactMarkdown
-      components={mergedComponents}
-      remarkPlugins={[
-        remarkGfm,
-        remarkDirective,
-        [remarkHeadingIds, { slugify }],
-        [remarkSafeDirectives, { allowedDirectives }],
-      ]}
+    <div
+      className={className ? `rsm-prose ${className}` : "rsm-prose"}
+      data-rsm="root"
     >
-      {content}
-    </ReactMarkdown>
+      <ReactMarkdown
+        components={mergedComponents}
+        remarkPlugins={[
+          remarkGfm,
+          remarkDirective,
+          [remarkHeadingIds, { slugify }],
+          [remarkSafeDirectives, { allowedDirectives }],
+        ]}
+      >
+        {content}
+      </ReactMarkdown>
+    </div>
   );
 }

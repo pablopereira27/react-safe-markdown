@@ -15,9 +15,17 @@ export function createDefaultIcon(options: {
 
     if (options.iconSpriteUrl) {
       return (
-        <svg aria-hidden="true" className="rsm-icon" data-rsm="icon">
-          <use href={`${options.iconSpriteUrl}#${name}`} />
-        </svg>
+        <span aria-hidden="true" className="rsm-icon" data-rsm="icon">
+          <svg
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+          >
+            <use href={`${options.iconSpriteUrl}#${name}`} />
+          </svg>
+        </span>
       );
     }
 

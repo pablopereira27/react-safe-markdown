@@ -54,6 +54,8 @@ export type SafeMarkdownDirectives = {
 export type SafeMarkdownProps = {
   /** Raw Markdown string (raw HTML is escaped by default). */
   content: string;
+  /** Optional extra class name appended to `.rsm-prose`. */
+  className?: string;
   /** Custom heading ID generator; defaults to `sec-1`, `sec-2`, ... */
   slugify?: HeadingSlugifier;
   /** Override built-in directives (`callout`, `details`, `icon`) or register new ones. */

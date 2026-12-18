@@ -1,126 +1,231 @@
 /**
  * Optional minimal stylesheet for react-safe-markdown.
- * Wrapped in `@layer react-safe-markdown` so any unlayered CSS in your app overrides it
- * without needing `!important`. Customize via `--rsm-*` CSS variables.
+ * Uses low-specificity `.rsm-*` selectors and `--rsm-*` CSS variables so it works cleanly
+ * alongside global CSS resets and remains easy to override without `!important`.
  */
-@layer react-safe-markdown {
-  :root {
-    --rsm-fg: #18181b;
-    --rsm-muted: #52525b;
-    --rsm-border: #e4e4e7;
-    --rsm-surface: #fafafa;
-    --rsm-accent: #18181b;
-    --rsm-radius: 8px;
-  }
+:root {
+  --rsm-fg: #18181b;
+  --rsm-muted: #52525b;
+  --rsm-border: #e4e4e7;
+  --rsm-surface: #fafafa;
+  --rsm-accent: #18181b;
+  --rsm-radius: 8px;
+}
 
-  .rsm-callout {
-    margin: 1.25rem 0;
-    padding: 0.9rem 1.1rem;
-    border-left: 3px solid var(--rsm-accent);
-    border-radius: 0 var(--rsm-radius) var(--rsm-radius) 0;
-    background: var(--rsm-surface);
-    color: var(--rsm-fg);
-  }
+.rsm-prose {
+  color: var(--rsm-fg);
+  line-height: 1.75;
+}
 
-  .rsm-callout > :first-child {
-    margin-top: 0;
-  }
+.rsm-prose > :first-child {
+  margin-top: 0;
+}
 
-  .rsm-callout > :last-child {
-    margin-bottom: 0;
-  }
+.rsm-prose > :last-child {
+  margin-bottom: 0;
+}
 
-  .rsm-details {
-    margin: 1.25rem 0;
-    border: 1px solid var(--rsm-border);
-    border-radius: var(--rsm-radius);
-    background: var(--rsm-surface);
-  }
+.rsm-prose p {
+  margin: 0 0 1.1rem;
+  color: var(--rsm-muted);
+}
 
-  .rsm-details-summary {
-    padding: 0.75rem 1rem;
-    cursor: pointer;
-    font-weight: 600;
-    color: var(--rsm-fg);
-  }
+.rsm-prose h1,
+.rsm-prose h2,
+.rsm-prose h3,
+.rsm-prose h4 {
+  margin: 1.75rem 0 0.75rem;
+  line-height: 1.3;
+  color: var(--rsm-fg);
+  scroll-margin-top: 5rem;
+}
 
-  .rsm-details[open] .rsm-details-summary {
-    border-bottom: 1px solid var(--rsm-border);
-  }
+.rsm-prose h2 {
+  font-size: 1.45rem;
+}
 
-  .rsm-details-body {
-    padding: 0.9rem 1rem;
-    color: var(--rsm-muted);
-  }
+.rsm-prose h3 {
+  font-size: 1.18rem;
+}
 
-  .rsm-details-body > :first-child {
-    margin-top: 0;
-  }
+.rsm-prose ul,
+.rsm-prose ol {
+  margin: 0 0 1.15rem;
+  padding-left: 1.4rem;
+  color: var(--rsm-muted);
+}
 
-  .rsm-details-body > :last-child {
-    margin-bottom: 0;
-  }
+.rsm-prose ul {
+  list-style: disc;
+}
 
-  .rsm-icon {
-    width: 1em;
-    height: 1em;
-    display: inline-block;
-    vertical-align: -0.15em;
-    margin-right: 0.25em;
-  }
+.rsm-prose ul:has(> li > .rsm-icon:first-child) {
+  list-style: none;
+  padding-left: 0;
+}
 
-  .rsm-icon-badge {
-    display: inline-block;
-    padding: 0 0.35em;
-    border: 1px solid var(--rsm-border);
-    border-radius: 4px;
-    font-size: 0.8em;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    color: var(--rsm-muted);
-    margin-right: 0.25em;
-  }
+.rsm-prose ol {
+  list-style: decimal;
+}
 
-  .rsm-image {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    border-radius: var(--rsm-radius);
-  }
+.rsm-prose li + li {
+  margin-top: 0.45rem;
+}
 
-  .rsm-link {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
+.rsm-prose strong {
+  color: var(--rsm-fg);
+}
 
-  .rsm-toc {
-    padding: 0.9rem 1rem;
-    border: 1px solid var(--rsm-border);
-    border-radius: var(--rsm-radius);
-    background: var(--rsm-surface);
-  }
+.rsm-prose blockquote {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--rsm-border);
+  color: var(--rsm-muted);
+}
 
-  .rsm-toc-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.45rem;
-  }
+.rsm-prose code {
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+  background: var(--rsm-surface);
+  border: 1px solid var(--rsm-border);
+  font-size: 0.88em;
+}
 
-  .rsm-toc-item[data-depth="3"] {
-    padding-left: 0.9rem;
-  }
+.rsm-prose pre {
+  margin: 1.25rem 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--rsm-border);
+  border-radius: var(--rsm-radius);
+  background: var(--rsm-surface);
+  overflow-x: auto;
+}
 
-  .rsm-toc-link {
-    color: var(--rsm-muted);
-    font-size: 0.9rem;
-    text-decoration: none;
-  }
+.rsm-prose pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
 
-  .rsm-toc-link:hover {
-    color: var(--rsm-fg);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
+.rsm-prose hr {
+  margin: 1.75rem 0;
+  border: 0;
+  border-top: 1px solid var(--rsm-border);
+}
+
+.rsm-callout {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--rsm-accent);
+  border-radius: 0 var(--rsm-radius) var(--rsm-radius) 0;
+  background: var(--rsm-surface);
+  color: var(--rsm-fg);
+}
+
+.rsm-callout > :first-child {
+  margin-top: 0;
+}
+
+.rsm-callout > :last-child {
+  margin-bottom: 0;
+}
+
+.rsm-details {
+  margin: 1.25rem 0;
+  border: 1px solid var(--rsm-border);
+  border-radius: var(--rsm-radius);
+  background: var(--rsm-surface);
+}
+
+.rsm-details-summary {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--rsm-fg);
+}
+
+.rsm-details[open] .rsm-details-summary {
+  border-bottom: 1px solid var(--rsm-border);
+}
+
+.rsm-details-body {
+  padding: 0.9rem 1rem;
+  color: var(--rsm-muted);
+}
+
+.rsm-details-body > :first-child {
+  margin-top: 0;
+}
+
+.rsm-details-body > :last-child {
+  margin-bottom: 0;
+}
+
+.rsm-icon {
+  width: 1em;
+  height: 1em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: -0.15em;
+  margin-right: 0.25em;
+}
+
+.rsm-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.rsm-icon-badge {
+  display: inline-block;
+  padding: 0 0.35em;
+  border: 1px solid var(--rsm-border);
+  border-radius: 4px;
+  font-size: 0.8em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--rsm-muted);
+  margin-right: 0.25em;
+}
+
+.rsm-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--rsm-radius);
+}
+
+.rsm-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rsm-toc {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--rsm-border);
+  border-radius: var(--rsm-radius);
+  background: var(--rsm-surface);
+}
+
+.rsm-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.rsm-toc-item[data-depth="3"] {
+  padding-left: 0.9rem;
+}
+
+.rsm-toc-link {
+  color: var(--rsm-muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.rsm-toc-link:hover {
+  color: var(--rsm-fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
