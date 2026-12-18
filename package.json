@@ -1,0 +1,80 @@
+{
+  "name": "react-safe-markdown",
+  "version": "0.1.0",
+  "description": "XSS-safe, RSC-ready Markdown renderer for React and Next.js with extensible remark directives and AST-based TOC extraction.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Pablo Pereira",
+    "email": "pablopereira27@gmail.com",
+    "url": "https://github.com/pablopereira27"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pablopereira27/react-safe-markdown.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pablopereira27/react-safe-markdown/issues"
+  },
+  "homepage": "https://github.com/pablopereira27/react-safe-markdown#readme",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "react",
+    "nextjs",
+    "rsc",
+    "markdown",
+    "remark",
+    "remark-directive",
+    "xss",
+    "ast",
+    "toc"
+  ],
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "react-markdown": "^10.1.0",
+    "remark-directive": "^4.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/mdast": "^4.0.4",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "mdast-util-directive": "^3.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.0",
+    "vitest": "^4.1.12"
+  }
+}
