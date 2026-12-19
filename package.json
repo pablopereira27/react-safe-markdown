@@ -1,6 +1,6 @@
 {
   "name": "react-safe-markdown",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "XSS-safe, RSC-ready Markdown renderer for React and Next.js with extensible remark directives and AST-based TOC extraction.",
   "type": "module",
   "license": "MIT",
