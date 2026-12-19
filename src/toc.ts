@@ -3,6 +3,7 @@ import remarkDirective from "remark-directive";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
+import { normalizeNestedDirectives } from "./plugins/normalize-directives.js";
 import {
   defaultSlugify,
   extractHeadingText,
@@ -24,7 +25,7 @@ export function extractToc(
   options?: { slugify?: HeadingSlugifier },
 ): TocItem[] {
   const slugify = options?.slugify ?? defaultSlugify;
-  const tree = tocParser.parse(markdown) as Root;
+  const tree = tocParser.parse(normalizeNestedDirectives(markdown)) as Root;
   const items: TocItem[] = [];
   let headingIndex = 0;
 

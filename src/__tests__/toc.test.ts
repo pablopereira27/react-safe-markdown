@@ -38,4 +38,26 @@ describe("extractToc (AST-based)", () => {
       { id: "rollback-cost", text: "Rollback Cost", depth: 3 },
     ]);
   });
+
+  it("ignores headings inside multi-level nested directives", () => {
+    const md = [
+      "## Visible Section",
+      "",
+      ":::details[Level 1]",
+      ":::details[Level 2]",
+      "### Hidden Deep Heading",
+      ":::callout",
+      "Note",
+      ":::/callout",
+      ":::/details",
+      ":::/details",
+      "",
+      "## Second Visible Section",
+    ].join("\n");
+
+    expect(extractToc(md)).toEqual([
+      { id: "sec-1", text: "Visible Section", depth: 2 },
+      { id: "sec-2", text: "Second Visible Section", depth: 2 },
+    ]);
+  });
 });

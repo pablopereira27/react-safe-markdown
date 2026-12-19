@@ -10,6 +10,7 @@ export {
   defaultSlugify,
   remarkHeadingIds,
 } from "./plugins/remark-heading-ids.js";
+export { normalizeNestedDirectives } from "./plugins/normalize-directives.js";
 export {
   remarkSafeDirectives,
   SAFE_DIRECTIVE_NAME_RE,

@@ -11,6 +11,7 @@ import {
   DIRECTIVE_TAG_PREFIX,
   remarkSafeDirectives,
 } from "./plugins/remark-directives.js";
+import { normalizeNestedDirectives } from "./plugins/normalize-directives.js";
 import { remarkHeadingIds } from "./plugins/remark-heading-ids.js";
 import type { CustomDirectiveProps, SafeMarkdownProps } from "./types.js";
 
@@ -56,6 +57,8 @@ export function SafeMarkdown({
     ...(directiveComponents as unknown as Components),
   };
 
+  const normalizedContent = normalizeNestedDirectives(content);
+
   return (
     <div
       className={className ? `rsm-prose ${className}` : "rsm-prose"}
@@ -70,7 +73,7 @@ export function SafeMarkdown({
           [remarkSafeDirectives, { allowedDirectives }],
         ]}
       >
-        {content}
+        {normalizedContent}
       </ReactMarkdown>
     </div>
   );

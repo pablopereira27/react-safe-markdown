@@ -147,6 +147,26 @@ Renders an inline icon. Only names matching `/^[a-z0-9-]+$/i` are accepted.
 :icon[clock] 5 min read — :icon[check] verified
 ```
 
+#### Nesting directives (N levels without counting colons)
+Container directives can be nested to any depth using plain `:::` (resolved via an internal stack — LIFO) **or** optional named closings (`:::/details`, `:::/callout`) for better readability. You never need to count colons (`::::`, `:::::`), and fenced code blocks are left untouched.
+
+```markdown
+:::details[Level 1 — Architecture criteria]
+High-level context before diving into details.
+
+:::details[Level 2 — Operational checklist]
+- :icon[check] **Rollback plan:** tested before cutover.
+- :icon[check] **Observability:** latency and error budgets defined.
+
+:::callout
+Level 3 — Good technical leadership makes trade-offs explicit before writing code.
+:::/callout
+:::/details
+:::/details
+```
+
+*(Plain `:::` closings work identically and can be freely mixed with `:::/name`.)*
+
 <details>
 <summary>Example: creating custom container and text directives</summary>
 
@@ -321,6 +341,7 @@ Available classes:
 - `DefaultImage` — renders `<img class="rsm-image" loading="lazy" />`
 
 #### Remark Plugins & Helpers
+- `normalizeNestedDirectives(markdown)` — O(n) stack-based pre-normalizer enabling N-level nested `:::` and optional `:::/name` closings
 - `remarkHeadingIds({ slugify? })` — remark plugin assigning deterministic IDs to root-level `h2`/`h3` nodes
 - `defaultSlugify(text, index)` — default slugifier (`sec-1`, `sec-2`, ...)
 - `remarkSafeDirectives({ allowedDirectives })` — remark plugin transforming whitelisted directives into `rsm-<name>` HAST nodes

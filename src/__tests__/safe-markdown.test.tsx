@@ -86,4 +86,30 @@ describe("SafeMarkdown", () => {
     const empty = renderToStaticMarkup(<MarkdownToc content="Just a paragraph." />);
     expect(empty).toBe("");
   });
+
+  it("renders 3-level nested directives with plain ::: and named :::/name closings", () => {
+    const md = [
+      ":::details[Level 1]",
+      "Intro 1",
+      "",
+      ":::details[Level 2]",
+      "- :icon[check] Nested item",
+      "",
+      ":::callout",
+      "Deep callout",
+      ":::/callout",
+      ":::/details",
+      ":::/details",
+    ].join("\n");
+
+    const html = renderToStaticMarkup(
+      <SafeMarkdown content={md} iconSpriteUrl="/assets/icons.svg" />,
+    );
+
+    expect(html).toContain('<summary class="rsm-details-summary">Level 1</summary>');
+    expect(html).toContain('<summary class="rsm-details-summary">Level 2</summary>');
+    expect(html).toContain('<div class="rsm-callout" data-rsm="callout"><p>Deep callout</p></div>');
+    expect(html).toContain('<use href="/assets/icons.svg#check"></use>');
+    expect(html).not.toContain(":::");
+  });
 });

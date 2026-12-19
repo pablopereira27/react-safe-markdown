@@ -147,6 +147,26 @@ Renderiza um ícone inline. Apenas nomes no padrão `/^[a-z0-9-]+$/i` são aceit
 :icon[clock] 5 min de leitura — :icon[check] validado
 ```
 
+#### Aninhamento de diretivas (N níveis sem contar dois-pontos)
+Diretivas container podem ser aninhadas em quantos níveis você quiser usando `:::` simples (resolvido automaticamente por pilha interna — LIFO) **ou** fechamento nomeado opcional (`:::/details`, `:::/callout`) para facilitar a leitura humana. Você nunca precisa contar dois-pontos (`::::`, `:::::`), e blocos de código cercados (` ``` ` / `~~~`) não são alterados.
+
+```markdown
+:::details[Nível 1 — Critérios de arquitetura]
+Contexto geral antes de aprofundar nos detalhes.
+
+:::details[Nível 2 — Checklist operacional]
+- :icon[check] **Plano de rollback:** validado antes da virada.
+- :icon[check] **Observabilidade:** métricas de latência e erro definidas.
+
+:::callout
+Nível 3 — Boa liderança técnica deixa o trade-off explícito antes de escrever código.
+:::/callout
+:::/details
+:::/details
+```
+
+*(O fechamento simples `:::` funciona da mesma forma e pode ser misturado livremente com `:::/nome`.)*
+
 <details>
 <summary>Exemplo: criando diretivas container e inline customizadas</summary>
 
@@ -321,6 +341,7 @@ Classes disponíveis:
 - `DefaultImage` — renderiza `<img class="rsm-image" loading="lazy" />`
 
 #### Plugins Remark e Helpers
+- `normalizeNestedDirectives(markdown)` — normalizador O(n) baseado em pilha que permite aninhamento em N níveis com `:::` e fechamento nomeado `:::/nome`
 - `remarkHeadingIds({ slugify? })` — plugin remark que atribui IDs determinísticos aos nós `h2`/`h3` no nível raiz
 - `defaultSlugify(text, index)` — slugifier padrão (`sec-1`, `sec-2`, ...)
 - `remarkSafeDirectives({ allowedDirectives })` — plugin remark que transforma diretivas liberadas em nós HAST `rsm-<name>`
